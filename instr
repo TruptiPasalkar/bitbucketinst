@@ -1,0 +1,82 @@
+# Practical 5 – Collaborate using a Bitbucket pull request
+
+**Aim:** Create a repository in Bitbucket, push the main branch, create a feature branch, and merge it into `main` using a pull request.
+
+### 1. Create a local project
+
+```bash
+cd Desktop
+mkdir WebProject
+cd WebProject
+```
+
+Open the folder in VS Code. Create `index.html` and add a simple HTML page.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Web Project</title>
+</head>
+<body>
+    <h1>Welcome to My Web Project</h1>
+    <p>This is my first page.</p>
+</body>
+</html>
+```
+
+### 2. Initialize Git and commit
+
+Open the VS Code terminal:
+
+```bash
+git init
+git status
+git add index.html
+git status
+git commit -m "Add initial web page"
+git branch -M main
+```
+
+### 3. Create a Bitbucket repository and push
+
+1. Sign in to Bitbucket.
+2. Create a repository.
+3. Copy the repository HTTPS URL.
+
+```bash
+git remote add origin <BITBUCKET_REPOSITORY_URL>
+git remote -v
+git push -u origin main
+```
+
+### 4. Create a feature branch and make changes
+
+```bash
+git switch -c feature-update
+```
+
+Edit `index.html` and add or modify content. Then run:
+
+```bash
+git status
+git add index.html
+git commit -m "Update web page"
+git push -u origin feature-update
+```
+
+### 5. Create and merge a pull request in Bitbucket
+
+1. Open the repository in Bitbucket.
+2. Go to **Pull requests** and choose **Create pull request**.
+3. Set the source branch to `feature-update`.
+4. Set the destination branch to `main`.
+5. Review the changes and create the pull request.
+6. Approve it if required, then click **Merge**.
+
+### 6. Update the local main branch
+
+```bash
+git switch main
+git pull origin main
+git log --oneline --graph --all
